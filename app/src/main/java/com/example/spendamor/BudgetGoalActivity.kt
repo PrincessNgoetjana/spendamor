@@ -21,17 +21,24 @@ class BudgetGoalActivity : AppCompatActivity() {
         maxInput = findViewById(R.id.maxInput)
         saveBudgetBtn = findViewById(R.id.saveBudgetBtn)
 
-        // Add spinner programmatically
-        val layout = findViewById<LinearLayout>(R.id.main)
-            .getChildAt(0) as LinearLayout
-
+        // Setup spinner
         categorySpinner = Spinner(this)
         val categories = dbHelper.getAllCategories()
-        categories.add(0, "Select Category")
-        val spinnerAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, categories)
+
+        // Always have at least the default option
+        val spinnerItems = mutableListOf("Select Category")
+        spinnerItems.addAll(categories)
+
+        val spinnerAdapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_dropdown_item,
+            spinnerItems
+        )
         categorySpinner.adapter = spinnerAdapter
 
-        layout.addView(categorySpinner, 0)
+        val layout = (findViewById<ScrollView>(R.id.main)
+            .getChildAt(0)) as LinearLayout
+        layout.addView(categorySpinner, 1)
 
         saveBudgetBtn.setOnClickListener {
             val min = minInput.text.toString().trim()
