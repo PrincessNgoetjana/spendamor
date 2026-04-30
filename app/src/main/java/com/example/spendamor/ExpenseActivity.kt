@@ -1,7 +1,9 @@
 package com.example.spendamor
 
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -60,12 +62,26 @@ class ExpenseActivity : AppCompatActivity() {
                 "Category: ${expense.category}\n" +
                         "Description: ${expense.description}\n" +
                         "Amount: R ${expense.amount}\n" +
-                        "Date: ${expense.date}"
+                        "Date: ${expense.date}\n" +
+                        "Time: ${expense.startTime} - ${expense.endTime}"
 
             expenseText.textSize = 16f
             expenseText.setTextColor(Color.rgb(23, 26, 31))
 
             card.addView(expenseText)
+
+            if (expense.imageUri != null) {
+                val imageView = ImageView(this)
+                imageView.setImageURI(Uri.parse(expense.imageUri))
+                imageView.layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    300
+                )
+                imageView.scaleType = ImageView.ScaleType.CENTER_CROP
+                imageView.setPadding(0, 16, 0, 0)
+                card.addView(imageView)
+            }
+
             expenseContainer.addView(card)
         }
     }

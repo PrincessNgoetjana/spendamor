@@ -16,6 +16,8 @@ class AddExpenseActivity : AppCompatActivity() {
     private lateinit var descriptionInput: EditText
     private lateinit var amountInput: EditText
     private lateinit var dateInput: EditText
+    private lateinit var startTimeInput: EditText
+    private lateinit var endTimeInput: EditText
     private lateinit var saveButton: Button
     private lateinit var selectImageBtn: Button
     private lateinit var expenseImage: ImageView
@@ -34,6 +36,8 @@ class AddExpenseActivity : AppCompatActivity() {
         descriptionInput = findViewById(R.id.descriptionInput)
         amountInput = findViewById(R.id.amountInput)
         dateInput = findViewById(R.id.dateInput)
+        startTimeInput = findViewById(R.id.startTimeInput)
+        endTimeInput = findViewById(R.id.endTimeInput)
         saveButton = findViewById(R.id.saveButton)
         selectImageBtn = findViewById(R.id.selectImageBtn)
         expenseImage = findViewById(R.id.expenseImage)
@@ -63,8 +67,17 @@ class AddExpenseActivity : AppCompatActivity() {
         val description = descriptionInput.text.toString().trim()
         val amountText = amountInput.text.toString().trim()
         val date = dateInput.text.toString().trim()
+        val startTime = startTimeInput.text.toString().trim()
+        val endTime = endTimeInput.text.toString().trim()
 
-        if (category.isEmpty() || description.isEmpty() || amountText.isEmpty() || date.isEmpty()) {
+        if (
+            category.isEmpty() ||
+            description.isEmpty() ||
+            amountText.isEmpty() ||
+            date.isEmpty() ||
+            startTime.isEmpty() ||
+            endTime.isEmpty()
+        ) {
             Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show()
             return
         }
@@ -81,6 +94,8 @@ class AddExpenseActivity : AppCompatActivity() {
             description = description,
             amount = amount,
             date = date,
+            startTime = startTime,
+            endTime = endTime,
             imageUri = imageUri?.toString()
         )
 

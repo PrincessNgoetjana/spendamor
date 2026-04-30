@@ -5,5 +5,7 @@ data class Expense(
     val description: String,
     val amount: Double,
     val date: String,
+    val startTime: String,
+    val endTime: String,
     val imageUri: String? = null
 )

@@ -55,6 +55,24 @@
             android:hint="Date e.g. 30/04/2026"
             android:backgroundTint="@color/blue_main"
             android:padding="12dp"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/startTimeInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Start Time e.g. 08:00"
+            android:backgroundTint="@color/blue_main"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/endTimeInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="End Time e.g. 09:00"
+            android:backgroundTint="@color/blue_main"
+            android:padding="12dp"
             android:layout_marginBottom="16dp" />
 
         <ImageView
@@ -70,7 +88,7 @@
             android:id="@+id/selectImageBtn"
             android:layout_width="match_parent"
             android:layout_height="55dp"
-            android:text="Add Image"
+            android:text="📷 Add Image"
             android:textColor="@color/white"
             android:backgroundTint="@color/blue_main"
             android:textStyle="bold"
@@ -80,7 +98,7 @@
             android:id="@+id/saveButton"
             android:layout_width="match_parent"
             android:layout_height="55dp"
-            android:text="Save Expense"
+            android:text="💾 Save Expense"
             android:textColor="@color/white"
             android:backgroundTint="@color/blue_main"
             android:textStyle="bold" />
