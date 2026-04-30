@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center"
+    android:background="@color/light_bg">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Spend Amor"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@color/blue_dark"
+        android:layout_marginBottom="30dp" />
+
+    <Button
+        android:id="@+id/btnAdd"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="➕ Add Expense"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/blue_main"
+        android:textStyle="bold"
+        android:layout_marginBottom="15dp" />
+
+    <Button
+        android:id="@+id/btnView"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="📊 View Expenses"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/blue_main"
+        android:textStyle="bold"
+        android:layout_marginBottom="15dp" />
+
+    <Button
+        android:id="@+id/btnBudget"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="🎯 Budget Goals"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/blue_main"
+        android:textStyle="bold"
+        android:layout_marginBottom="15dp" />
+
+    <Button
+        android:id="@+id/btnCategory"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="🏷️ Categories"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/blue_main"
+        android:textStyle="bold" />
+
+</LinearLayout>
