@@ -6,24 +6,12 @@
     android:gravity="center"
     android:background="#1565C0">
 
-    <!-- Shield Icon -->
-    <androidx.cardview.widget.CardView
-        xmlns:app="http://schemas.android.com/apk/res-auto"
+    <!-- Logo -->
+    <ImageView
         android:layout_width="160dp"
         android:layout_height="160dp"
-        app:cardCornerRadius="40dp"
-        app:cardElevation="0dp"
-        app:cardBackgroundColor="#1E88E5"
-        android:layout_marginBottom="24dp">
-
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:src="@drawable/ic_launcher_foreground"
-            android:scaleType="centerInside"
-            android:padding="16dp" />
-
-    </androidx.cardview.widget.CardView>
+        android:src="@drawable/logo_splash"
+        android:layout_marginBottom="24dp" />
 
     <!-- App Name -->
     <TextView
@@ -44,7 +32,7 @@
         android:textSize="14sp"
         android:layout_marginBottom="60dp" />
 
-    <!-- Loading dots -->
+    <!-- Spinner -->
     <ProgressBar
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

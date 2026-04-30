@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Shield outline -->
+    <path
+        android:pathData="M100,20 L160,50 L160,110 Q160,155 100,175 Q40,155 40,110 L40,50 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Shield inner -->
+    <path
+        android:pathData="M100,35 L148,60 L148,108 Q148,145 100,162 Q52,145 52,108 L52,60 Z"
+        android:fillColor="#1E88E5" />
+
+    <!-- Cash note back -->
+    <path
+        android:pathData="M68,118 L132,118 Q136,118 136,122 L136,148 Q136,152 132,152 L68,152 Q64,152 64,148 L64,122 Q64,118 68,118 Z"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.5" />
+
+    <!-- Cash note middle -->
+    <path
+        android:pathData="M72,110 L136,110 Q140,110 140,114 L140,140 Q140,144 136,144 L72,144 Q68,144 68,140 L68,114 Q68,110 72,110 Z"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.75" />
+
+    <!-- Cash note front -->
+    <path
+        android:pathData="M76,102 L140,102 Q144,102 144,106 L144,132 Q144,136 140,136 L76,136 Q72,136 72,132 L72,106 Q72,102 76,102 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Lines on front note -->
+    <path
+        android:pathData="M80,112 L136,112"
+        android:strokeColor="#1565C0"
+        android:strokeWidth="1"
+        android:fillColor="#00000000" />
+
+    <path
+        android:pathData="M80,126 L136,126"
+        android:strokeColor="#1565C0"
+        android:strokeWidth="1"
+        android:fillColor="#00000000" />
+
+    <!-- Oval on front note -->
+    <path
+        android:pathData="M108,119 m-10,0 a10,7 0 1,0 20,0 a10,7 0 1,0 -20,0"
+        android:strokeColor="#1565C0"
+        android:strokeWidth="1"
+        android:fillColor="#00000000" />
+
+    <!-- Small coin -->
+    <path
+        android:pathData="M148,128 m-8,0 a8,3 0 1,0 16,0 a8,3 0 1,0 -16,0"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.6" />
+    <path
+        android:pathData="M140,120 L156,120 L156,128 L140,128 Z"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.4" />
+    <path
+        android:pathData="M148,120 m-8,0 a8,3 0 1,0 16,0 a8,3 0 1,0 -16,0"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.7" />
+
+</vector>
