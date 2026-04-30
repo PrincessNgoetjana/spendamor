@@ -1,47 +1,15 @@
-package com.example.spendamor
-
-import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.spendamor.ui.theme.SpendAmorTheme
-
-class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            SpendAmorTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-            }
-        }
-    }
+findViewById<Button>(R.id.btnAdd).setOnClickListener {
+    startActivity(Intent(this, AddExpenseActivity::class.java))
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
+findViewById<Button>(R.id.btnView).setOnClickListener {
+    startActivity(Intent(this, ExpenseActivity::class.java))
 }
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    SpendAmorTheme {
-        Greeting("Android")
-    }
+findViewById<Button>(R.id.btnBudget).setOnClickListener {
+    startActivity(Intent(this, BudgetGoalActivity::class.java))
+}
+
+findViewById<Button>(R.id.btnCategory).setOnClickListener {
+    startActivity(Intent(this, CategoryActivity::class.java))
 }
