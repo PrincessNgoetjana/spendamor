@@ -1,8 +1,12 @@
 package com.example.spendamor
 
+import android.app.Activity
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
@@ -13,6 +17,14 @@ class AddExpenseActivity : AppCompatActivity() {
     private lateinit var amountInput: EditText
     private lateinit var dateInput: EditText
     private lateinit var saveButton: Button
+    private lateinit var selectImageBtn: Button
+    private lateinit var expenseImage: ImageView
+
+    private var imageUri: Uri? = null
+
+    companion object {
+        private const val IMAGE_PICK_CODE = 1
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -23,9 +35,26 @@ class AddExpenseActivity : AppCompatActivity() {
         amountInput = findViewById(R.id.amountInput)
         dateInput = findViewById(R.id.dateInput)
         saveButton = findViewById(R.id.saveButton)
+        selectImageBtn = findViewById(R.id.selectImageBtn)
+        expenseImage = findViewById(R.id.expenseImage)
+
+        selectImageBtn.setOnClickListener {
+            val intent = Intent(Intent.ACTION_PICK)
+            intent.type = "image/*"
+            startActivityForResult(intent, IMAGE_PICK_CODE)
+        }
 
         saveButton.setOnClickListener {
             saveExpense()
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        if (requestCode == IMAGE_PICK_CODE && resultCode == Activity.RESULT_OK) {
+            imageUri = data?.data
+            expenseImage.setImageURI(imageUri)
         }
     }
 
@@ -47,7 +76,14 @@ class AddExpenseActivity : AppCompatActivity() {
             return
         }
 
-        val expense = Expense(category, description, amount, date)
+        val expense = Expense(
+            category = category,
+            description = description,
+            amount = amount,
+            date = date,
+            imageUri = imageUri?.toString()
+        )
+
         ExpenseActivity.expenseList.add(expense)
 
         Toast.makeText(this, "Expense saved", Toast.LENGTH_SHORT).show()
