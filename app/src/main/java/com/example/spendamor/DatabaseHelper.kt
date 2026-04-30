@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
 class DatabaseHelper(context: Context) :
-    SQLiteOpenHelper(context, "SpendAmorDB", null, 1) {
+    SQLiteOpenHelper(context, "SpendAmorDB", null, 2) {
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
@@ -23,16 +23,24 @@ class DatabaseHelper(context: Context) :
             )
             """.trimIndent()
         )
+        db.execSQL(
+            """
+            CREATE TABLE categories (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT
+            )
+            """.trimIndent()
+        )
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         db.execSQL("DROP TABLE IF EXISTS expenses")
+        db.execSQL("DROP TABLE IF EXISTS categories")
         onCreate(db)
     }
 
     fun insertExpense(expense: Expense): Boolean {
         val db = writableDatabase
-
         val values = ContentValues()
         values.put("category", expense.category)
         values.put("description", expense.description)
@@ -41,7 +49,6 @@ class DatabaseHelper(context: Context) :
         values.put("startTime", expense.startTime)
         values.put("endTime", expense.endTime)
         values.put("imageUri", expense.imageUri)
-
         val result = db.insert("expenses", null, values)
         return result != -1L
     }
@@ -50,7 +57,6 @@ class DatabaseHelper(context: Context) :
         val expenses = mutableListOf<Expense>()
         val db = readableDatabase
         val cursor = db.rawQuery("SELECT * FROM expenses", null)
-
         if (cursor.moveToFirst()) {
             do {
                 val expense = Expense(
@@ -62,12 +68,31 @@ class DatabaseHelper(context: Context) :
                     endTime = cursor.getString(6),
                     imageUri = cursor.getString(7)
                 )
-
                 expenses.add(expense)
             } while (cursor.moveToNext())
         }
-
         cursor.close()
         return expenses
+    }
+
+    fun addCategory(name: String): Boolean {
+        val db = writableDatabase
+        val values = ContentValues()
+        values.put("name", name)
+        val result = db.insert("categories", null, values)
+        return result != -1L
+    }
+
+    fun getAllCategories(): MutableList<String> {
+        val categories = mutableListOf<String>()
+        val db = readableDatabase
+        val cursor = db.rawQuery("SELECT * FROM categories", null)
+        if (cursor.moveToFirst()) {
+            do {
+                categories.add(cursor.getString(1))
+            } while (cursor.moveToNext())
+        }
+        cursor.close()
+        return categories
     }
 }
