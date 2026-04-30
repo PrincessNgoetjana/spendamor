@@ -99,9 +99,14 @@ class AddExpenseActivity : AppCompatActivity() {
             imageUri = imageUri?.toString()
         )
 
-        ExpenseActivity.expenseList.add(expense)
+        val db = DatabaseHelper(this)
+        val inserted = db.insertExpense(expense)
 
-        Toast.makeText(this, "Expense saved", Toast.LENGTH_SHORT).show()
-        finish()
+        if (inserted) {
+            Toast.makeText(this, "Expense saved", Toast.LENGTH_SHORT).show()
+            finish()
+        } else {
+            Toast.makeText(this, "Failed to save expense", Toast.LENGTH_SHORT).show()
+        }
     }
 }

@@ -10,10 +10,6 @@ import androidx.appcompat.app.AppCompatActivity
 
 class ExpenseActivity : AppCompatActivity() {
 
-    companion object {
-        val expenseList = mutableListOf<Expense>()
-    }
-
     private lateinit var expenseContainer: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,6 +28,9 @@ class ExpenseActivity : AppCompatActivity() {
 
     private fun showExpenses() {
         expenseContainer.removeAllViews()
+
+        val db = DatabaseHelper(this)
+        val expenseList = db.getAllExpenses()
 
         if (expenseList.isEmpty()) {
             val emptyText = TextView(this)
@@ -70,7 +69,7 @@ class ExpenseActivity : AppCompatActivity() {
 
             card.addView(expenseText)
 
-            if (expense.imageUri != null) {
+            if (!expense.imageUri.isNullOrEmpty()) {
                 val imageView = ImageView(this)
                 imageView.setImageURI(Uri.parse(expense.imageUri))
                 imageView.layoutParams = LinearLayout.LayoutParams(
