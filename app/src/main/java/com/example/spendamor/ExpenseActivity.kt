@@ -1,5 +1,6 @@
 package com.example.spendamor
 
+import android.graphics.Color
 import android.os.Bundle
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -34,14 +35,27 @@ class ExpenseActivity : AppCompatActivity() {
             val emptyText = TextView(this)
             emptyText.text = "No expenses added yet."
             emptyText.textSize = 18f
-            emptyText.setPadding(16, 16, 16, 16)
+            emptyText.setTextColor(Color.DKGRAY)
+            emptyText.setPadding(16, 30, 16, 16)
             expenseContainer.addView(emptyText)
             return
         }
 
         for (expense in expenseList) {
-            val expenseText = TextView(this)
 
+            val card = LinearLayout(this)
+            card.orientation = LinearLayout.VERTICAL
+            card.setPadding(24, 24, 24, 24)
+            card.setBackgroundColor(Color.WHITE)
+
+            val cardParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            cardParams.setMargins(0, 0, 0, 18)
+            card.layoutParams = cardParams
+
+            val expenseText = TextView(this)
             expenseText.text =
                 "Category: ${expense.category}\n" +
                         "Description: ${expense.description}\n" +
@@ -49,9 +63,10 @@ class ExpenseActivity : AppCompatActivity() {
                         "Date: ${expense.date}"
 
             expenseText.textSize = 16f
-            expenseText.setPadding(16, 16, 16, 16)
+            expenseText.setTextColor(Color.rgb(23, 26, 31))
 
-            expenseContainer.addView(expenseText)
+            card.addView(expenseText)
+            expenseContainer.addView(card)
         }
     }
 }

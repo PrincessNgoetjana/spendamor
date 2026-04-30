@@ -1,10 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".BudgetGoalActivity">
+    android:background="@color/light_bg"
+    android:padding="20dp">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- TITLE -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🎯 Budget Goals"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="@color/blue_dark"
+            android:layout_marginBottom="20dp" />
+
+        <!-- MIN INPUT -->
+        <EditText
+            android:id="@+id/minInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Minimum Budget"
+            android:inputType="numberDecimal"
+            android:backgroundTint="@color/blue_main"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp" />
+
+        <!-- MAX INPUT -->
+        <EditText
+            android:id="@+id/maxInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Maximum Budget"
+            android:inputType="numberDecimal"
+            android:backgroundTint="@color/blue_main"
+            android:padding="12dp"
+            android:layout_marginBottom="20dp" />
+
+        <!-- SAVE BUTTON -->
+        <Button
+            android:id="@+id/saveBudgetBtn"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="💾 Save Budget"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/blue_main"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>

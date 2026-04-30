@@ -2,8 +2,8 @@ package com.example.spendamor
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
+import androidx.cardview.widget.CardView
 
 class MainActivity : AppCompatActivity() {
 
@@ -11,11 +11,13 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val btnAdd = findViewById<Button>(R.id.btnAdd)
-        val btnView = findViewById<Button>(R.id.btnView)
-        val btnBudget = findViewById<Button>(R.id.btnBudget)
-        val btnCategory = findViewById<Button>(R.id.btnCategory)
+        // Find dashboard cards
+        val btnAdd = findViewById<CardView>(R.id.btnGoAddExpense)
+        val btnView = findViewById<CardView>(R.id.btnGoExpenses)
+        val btnBudget = findViewById<CardView>(R.id.btnGoBudgetGoal)
+        val btnCategory = findViewById<CardView>(R.id.btnGoCategories)
 
+        // Navigation
         btnAdd.setOnClickListener {
             startActivity(Intent(this, AddExpenseActivity::class.java))
         }
