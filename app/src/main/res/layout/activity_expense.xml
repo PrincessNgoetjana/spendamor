@@ -50,7 +50,7 @@
             android:id="@+id/filterButton"
             android:layout_width="match_parent"
             android:layout_height="55dp"
-            android:text="🔎 Filter & Calculate Totals"
+            android:text="Filter &amp;  Calculate Totals"
             android:textColor="@color/white"
             android:backgroundTint="@color/blue_main"
             android:textStyle="bold"
