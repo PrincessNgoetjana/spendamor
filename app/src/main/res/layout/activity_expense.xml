@@ -23,10 +23,49 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Track your spending easily"
+            android:text="Filter expenses and view totals per category"
             android:textSize="14sp"
             android:textColor="#666666"
             android:layout_marginBottom="20dp" />
+
+        <EditText
+            android:id="@+id/startDateInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Start Date e.g. 01/04/2026"
+            android:backgroundTint="@color/blue_main"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/endDateInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="End Date e.g. 30/04/2026"
+            android:backgroundTint="@color/blue_main"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/filterButton"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="🔎 Filter & Calculate Totals"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/blue_main"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:id="@+id/categoryTotalsText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Category totals will appear here."
+            android:textSize="15sp"
+            android:textColor="#1A1A2E"
+            android:padding="14dp"
+            android:background="#FFFFFF"
+            android:layout_marginBottom="18dp" />
 
         <LinearLayout
             android:id="@+id/expenseContainer"
