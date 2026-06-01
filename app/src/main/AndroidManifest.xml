@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
@@ -61,8 +62,21 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".Expense"
+            android:name=".GraphActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".GoalProgressActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".InsightsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ExportActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

@@ -1,107 +1,180 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_bg"
-    android:padding="20dp">
+    android:background="@color/sky_light">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Add Expense"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:textColor="@color/blue_dark"
-            android:layout_marginBottom="20dp" />
-
-        <EditText
-            android:id="@+id/categoryInput"
+        <!-- HEADER CARD -->
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Category"
-            android:backgroundTint="@color/blue_main"
-            android:padding="12dp"
-            android:layout_marginBottom="12dp" />
+            app:cardCornerRadius="0dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="@color/sky_primary">
 
-        <EditText
-            android:id="@+id/descriptionInput"
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp"
+                android:paddingTop="32dp">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/sky_light"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:text="➕"
+                        android:textSize="22sp"
+                        android:gravity="center" />
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Add Expense"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Track a new spending item"
+                    android:textSize="13sp"
+                    android:textColor="#BAE6FD"
+                    android:layout_marginTop="4dp" />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- FORM CARD -->
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Description"
-            android:backgroundTint="@color/blue_main"
-            android:padding="12dp"
-            android:layout_marginBottom="12dp" />
+            app:cardCornerRadius="24dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="#FFFFFF"
+            android:layout_margin="16dp">
 
-        <EditText
-            android:id="@+id/amountInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Amount"
-            android:inputType="numberDecimal"
-            android:backgroundTint="@color/blue_main"
-            android:padding="12dp"
-            android:layout_marginBottom="12dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
 
-        <EditText
-            android:id="@+id/dateInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Date e.g. 30/04/2026"
-            android:backgroundTint="@color/blue_main"
-            android:padding="12dp"
-            android:layout_marginBottom="12dp" />
+                <EditText
+                    android:id="@+id/categoryInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Category"
+                    android:backgroundTint="@color/sky_primary"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:padding="12dp"
+                    android:layout_marginBottom="12dp" />
 
-        <EditText
-            android:id="@+id/startTimeInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Start Time e.g. 08:00"
-            android:backgroundTint="@color/blue_main"
-            android:padding="12dp"
-            android:layout_marginBottom="12dp" />
+                <EditText
+                    android:id="@+id/descriptionInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Description"
+                    android:backgroundTint="@color/sky_primary"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:padding="12dp"
+                    android:layout_marginBottom="12dp" />
 
-        <EditText
-            android:id="@+id/endTimeInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="End Time e.g. 09:00"
-            android:backgroundTint="@color/blue_main"
-            android:padding="12dp"
-            android:layout_marginBottom="16dp" />
+                <EditText
+                    android:id="@+id/amountInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Amount (R)"
+                    android:inputType="numberDecimal"
+                    android:backgroundTint="@color/sky_primary"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:padding="12dp"
+                    android:layout_marginBottom="12dp" />
 
-        <ImageView
-            android:id="@+id/expenseImage"
-            android:layout_width="140dp"
-            android:layout_height="140dp"
-            android:layout_gravity="center"
-            android:src="@android:drawable/ic_menu_camera"
-            android:scaleType="centerCrop"
-            android:layout_marginBottom="12dp" />
+                <EditText
+                    android:id="@+id/dateInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Date  e.g. 30/04/2026"
+                    android:backgroundTint="@color/sky_primary"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:padding="12dp"
+                    android:layout_marginBottom="12dp" />
 
-        <Button
-            android:id="@+id/selectImageBtn"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:text="📷 Add Image"
-            android:textColor="@color/white"
-            android:backgroundTint="@color/blue_main"
-            android:textStyle="bold"
-            android:layout_marginBottom="15dp" />
+                <EditText
+                    android:id="@+id/startTimeInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Start Time  e.g. 08:00"
+                    android:backgroundTint="@color/sky_primary"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:padding="12dp"
+                    android:layout_marginBottom="12dp" />
 
-        <Button
-            android:id="@+id/saveButton"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:text="💾 Save Expense"
-            android:textColor="@color/white"
-            android:backgroundTint="@color/blue_main"
-            android:textStyle="bold" />
+                <EditText
+                    android:id="@+id/endTimeInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="End Time  e.g. 09:00"
+                    android:backgroundTint="@color/sky_primary"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:padding="12dp"
+                    android:layout_marginBottom="16dp" />
+
+                <ImageView
+                    android:id="@+id/expenseImage"
+                    android:layout_width="130dp"
+                    android:layout_height="130dp"
+                    android:layout_gravity="center"
+                    android:src="@android:drawable/ic_menu_camera"
+                    android:scaleType="centerCrop"
+                    android:background="@color/sky_light"
+                    android:layout_marginBottom="12dp" />
+
+                <Button
+                    android:id="@+id/selectImageBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="📷  Add Image"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="@color/sky_dark"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="12dp" />
+
+                <Button
+                    android:id="@+id/saveButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:text="💾  Save Expense"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="@color/sky_primary"
+                    android:textStyle="bold"
+                    android:textSize="15sp" />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
 
     </LinearLayout>
 </ScrollView>

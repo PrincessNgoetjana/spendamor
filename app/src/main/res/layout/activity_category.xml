@@ -4,103 +4,140 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F0F4FF"
-    android:padding="18dp">
+    android:background="@color/emerald_light">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- HEADER CARD -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardCornerRadius="22dp"
-            app:cardElevation="2dp"
-            app:cardBackgroundColor="#1565C0"
-            android:layout_marginBottom="18dp">
+            app:cardCornerRadius="0dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="@color/emerald_primary">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="22dp">
+                android:padding="24dp"
+                android:paddingTop="32dp">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/emerald_light"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:text="🏷️"
+                        android:textSize="22sp"
+                        android:gravity="center" />
+                </androidx.cardview.widget.CardView>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="🏷️ Categories"
+                    android:text="Categories"
                     android:textColor="#FFFFFF"
-                    android:textSize="28sp"
+                    android:textSize="26sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Create spending groups for your expenses"
-                    android:textColor="#BBDEFB"
+                    android:textColor="#A7F3D0"
                     android:textSize="13sp"
-                    android:layout_marginTop="6dp" />
+                    android:layout_marginTop="4dp" />
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
+        <!-- ADD CATEGORY CARD -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="2dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="4dp"
             app:cardBackgroundColor="#FFFFFF"
-            android:layout_marginBottom="18dp">
+            android:layout_margin="16dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="18dp">
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Add new category"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginBottom="12dp" />
 
                 <EditText
                     android:id="@+id/categoryInput"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="Enter category name"
-                    android:backgroundTint="#1565C0"
+                    android:backgroundTint="@color/emerald_primary"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
                     android:padding="12dp"
                     android:layout_marginBottom="16dp" />
 
                 <Button
                     android:id="@+id/addCategoryBtn"
                     android:layout_width="match_parent"
-                    android:layout_height="55dp"
-                    android:text="➕ Add Category"
+                    android:layout_height="52dp"
+                    android:text="➕  Add Category"
                     android:textColor="#FFFFFF"
-                    android:backgroundTint="#1565C0"
-                    android:textStyle="bold" />
+                    android:backgroundTint="@color/emerald_primary"
+                    android:textStyle="bold"
+                    android:textSize="15sp" />
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
+        <!-- LIST LABEL -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Saved categories"
-            android:textColor="#1A1A2E"
+            android:textColor="@color/text_primary"
             android:textSize="14sp"
             android:textStyle="bold"
+            android:layout_marginStart="16dp"
             android:layout_marginBottom="10dp" />
 
+        <!-- CATEGORY LIST CARD -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="2dp"
-            app:cardBackgroundColor="#FFFFFF">
+            app:cardCornerRadius="20dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="#FFFFFF"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="24dp">
 
             <ListView
                 android:id="@+id/categoryList"
                 android:layout_width="match_parent"
-                android:layout_height="250dp"
-                android:padding="10dp" />
+                android:layout_height="260dp"
+                android:padding="12dp"
+                android:divider="@color/emerald_light"
+                android:dividerHeight="1dp" />
 
         </androidx.cardview.widget.CardView>
 

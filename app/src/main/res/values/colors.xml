@@ -1,6 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="blue_main">#1565C0</color>
-    <color name="blue_dark">#0D47A1</color>
+    <!-- Brand Purple -->
+    <color name="purple_primary">#7C3AED</color>
+    <color name="purple_dark">#4C1D95</color>
+    <color name="purple_mid">#6D28D9</color>
+    <color name="purple_light">#EDE9FE</color>
+
+    <!-- Sky Blue (Add Expense) -->
+    <color name="sky_primary">#0EA5E9</color>
+    <color name="sky_dark">#0369A1</color>
+    <color name="sky_light">#E0F2FE</color>
+
+    <!-- Rose (Expenses) -->
+    <color name="rose_primary">#F43F5E</color>
+    <color name="rose_dark">#9F1239</color>
+    <color name="rose_light">#FFE4E6</color>
+
+    <!-- Amber (Budget) -->
+    <color name="amber_primary">#F59E0B</color>
+    <color name="amber_dark">#B45309</color>
+    <color name="amber_light">#FEF3C7</color>
+
+    <!-- Emerald (Categories) -->
+    <color name="emerald_primary">#10B981</color>
+    <color name="emerald_dark">#065F46</color>
+    <color name="emerald_light">#D1FAE5</color>
+
+    <!-- Neutrals -->
     <color name="white">#FFFFFF</color>
-    <color name="light_bg">#F5F7FA</color>
+    <color name="bg_main">#F5F3FF</color>
+    <color name="text_primary">#1E1B4B</color>
+    <color name="text_secondary">#6B7280</color>
+
+    <!-- Legacy aliases used in layouts -->
+    <color name="blue_main">#7C3AED</color>
+    <color name="blue_dark">#4C1D95</color>
+    <color name="light_bg">#F5F3FF</color>
 </resources>

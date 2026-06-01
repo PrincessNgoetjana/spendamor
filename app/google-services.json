@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "323136868642",
+    "project_id": "spend-amor",
+    "storage_bucket": "spend-amor.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:323136868642:android:bb64842d9cf9338e28157b",
+        "android_client_info": {
+          "package_name": "com.example.spendamor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC5JacfhTXRTLfthbP53f-BsF7hXXbacPg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
