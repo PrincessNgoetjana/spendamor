@@ -1,5 +1,6 @@
 package com.example.spendamor
 
+import android.app.DatePickerDialog
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -20,6 +21,7 @@ import androidx.cardview.widget.CardView
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import kotlin.collections.iterator
@@ -102,18 +104,14 @@ class ExpenseActivity : AppCompatActivity() {
         filterButton       = findViewById(R.id.filterButton)
         categoryTotalsText = findViewById(R.id.categoryTotalsText)
 
+        startDateInput.setOnClickListener { showDatePicker(startDateInput) }
+        endDateInput.setOnClickListener   { showDatePicker(endDateInput) }
         filterButton.setOnClickListener { filterExpensesByDate() }
-
-        // Load all expenses on first open.
-        lifecycleScope.launch {
-            Log.d(TAG, "Initial expense load")
-            showExpenses(FirestoreRepository.getAllExpenses())
-        }
     }
 
     override fun onResume() {
         super.onResume()
-        // Refresh so newly added expenses appear if the user navigates back from AddExpenseActivity.
+        // Load (and refresh) expenses every time the screen becomes visible.
         Log.d(TAG, "onResume — reloading expenses")
         lifecycleScope.launch {
             showExpenses(FirestoreRepository.getAllExpenses())
@@ -304,15 +302,22 @@ class ExpenseActivity : AppCompatActivity() {
                     )
                     scaleType = ImageView.ScaleType.CENTER_CROP
                 }
-                // Re-parent the existing row into the wrapper before adding the image.
+                // Remove row from cardView first — a View can only have one parent.
+                cardView.removeAllViews()
                 imageWrapper.addView(row)
                 imageWrapper.addView(imageView)
-                cardView.removeAllViews()
                 cardView.addView(imageWrapper)
             }
 
             expenseContainer.addView(cardView)
         }
+    }
+
+    private fun showDatePicker(field: EditText) {
+        val cal = Calendar.getInstance()
+        DatePickerDialog(this, { _, year, month, day ->
+            field.setText("%02d/%02d/%04d".format(day, month + 1, year))
+        }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
     }
 
     /**

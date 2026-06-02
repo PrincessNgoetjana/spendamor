@@ -14,9 +14,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Locale
 
 /**
  * Analyses the current user's Firestore data for the current calendar month
@@ -42,9 +39,6 @@ class InsightsActivity : AppCompatActivity() {
     private lateinit var tvMonth: TextView
     private lateinit var insightContainer: LinearLayout
 
-    private val dateFmt  = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-    private val monthFmt = SimpleDateFormat("MMMM yyyy",  Locale.getDefault())
-
     // ── Insight model ─────────────────────────────────────────────────────────
 
     private enum class InsightType { GOOD, WARNING, DANGER, INFO }
@@ -65,7 +59,7 @@ class InsightsActivity : AppCompatActivity() {
         tvMonth          = findViewById(R.id.tvInsightsMonth)
         insightContainer = findViewById(R.id.insightContainer)
 
-        tvMonth.text = monthFmt.format(Calendar.getInstance().time)
+        tvMonth.text = "All time"
         Log.d(TAG, "onCreate")
     }
 
@@ -81,10 +75,9 @@ class InsightsActivity : AppCompatActivity() {
         Log.d(TAG, "Loading insights from Firestore")
 
         lifecycleScope.launch {
-            val allExpenses = FirestoreRepository.getAllExpenses()
-            val goals       = FirestoreRepository.getAllBudgetGoals()
-            val expenses    = filterThisMonth(allExpenses)
-            Log.d(TAG, "Month expenses: ${expenses.size} | goals: ${goals.size}")
+            val expenses = FirestoreRepository.getAllExpenses()
+            val goals    = FirestoreRepository.getAllBudgetGoals()
+            Log.d(TAG, "All expenses: ${expenses.size} | goals: ${goals.size}")
 
             val insights = buildInsights(expenses, goals)
             Log.d(TAG, "Generated ${insights.size} insights")
@@ -112,8 +105,8 @@ class InsightsActivity : AppCompatActivity() {
         if (expenses.isEmpty()) {
             result += Insight(
                 InsightType.INFO, "💡",
-                "No expenses this month",
-                "You haven't recorded any expenses this month yet. Tap 'Add expense' to get started."
+                "No expenses yet",
+                "You haven't recorded any expenses yet. Tap 'Add expense' to get started."
             )
             return result
         }
@@ -125,13 +118,13 @@ class InsightsActivity : AppCompatActivity() {
         // ── Overall summary ───────────────────────────────────────────────────
         val summaryMsg = buildString {
             append("You've spent R${"%.2f".format(totalSpent)} across ")
-            append("$categoryCount categor${if (categoryCount == 1) "y" else "ies"} this month.")
+            append("$categoryCount categor${if (categoryCount == 1) "y" else "ies"} in total.")
             if (totalMaxBudget > 0) {
                 val pct = (totalSpent / totalMaxBudget * 100).toInt()
                 append(" That's $pct% of your total max budget.")
             }
         }
-        result += Insight(InsightType.INFO, "📊", "Monthly summary", summaryMsg)
+        result += Insight(InsightType.INFO, "📊", "Overall summary", summaryMsg)
 
         // ── Top spending category ─────────────────────────────────────────────
         val byCategory = expenses
@@ -146,7 +139,7 @@ class InsightsActivity : AppCompatActivity() {
             InsightType.INFO, "🏆",
             "Top spending category",
             "${top.key} is your highest-spend category at R${"%.2f".format(top.value)} " +
-                    "($topPct% of your total spending this month)."
+                    "($topPct% of your total spending)."
         )
 
         // ── Largest single transaction ────────────────────────────────────────
@@ -319,23 +312,4 @@ class InsightsActivity : AppCompatActivity() {
         insightContainer.addView(card)
     }
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
-
-    /**
-     * Returns only the expenses whose date falls within the current calendar month.
-     * Expenses with unparseable dates are silently excluded to avoid a crash
-     * blocking the entire insights screen.
-     */
-    private fun filterThisMonth(expenses: List<Expense>): List<Expense> {
-        val now   = Calendar.getInstance()
-        val year  = now.get(Calendar.YEAR)
-        val month = now.get(Calendar.MONTH)
-        return expenses.filter { e ->
-            try {
-                val d  = dateFmt.parse(e.date) ?: return@filter false
-                val dc = Calendar.getInstance().apply { time = d }
-                dc.get(Calendar.YEAR) == year && dc.get(Calendar.MONTH) == month
-            } catch (_: Exception) { false }
-        }
-    }
 }

@@ -1,5 +1,6 @@
 package com.example.spendamor
 
+import android.app.DatePickerDialog
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -69,6 +70,9 @@ class ExportActivity : AppCompatActivity() {
         btnExport      = findViewById(R.id.btnExport)
         tvPreviewCount = findViewById(R.id.tvPreviewCount)
         tvPeriodLabel  = findViewById(R.id.tvPeriodLabel)
+
+        startDateInput.setOnClickListener { showDatePicker(startDateInput) }
+        endDateInput.setOnClickListener   { showDatePicker(endDateInput) }
 
         btnApply.setOnClickListener {
             val startText = startDateInput.text.toString().trim()
@@ -202,6 +206,13 @@ class ExportActivity : AppCompatActivity() {
     }
 
     // ── Date helpers ──────────────────────────────────────────────────────────
+
+    private fun showDatePicker(field: EditText) {
+        val cal = Calendar.getInstance()
+        DatePickerDialog(this, { _, year, month, day ->
+            field.setText("%02d/%02d/%04d".format(day, month + 1, year))
+        }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
+    }
 
     /** Parses a dd/MM/yyyy string; returns null without throwing on malformed input. */
     private fun parseDate(text: String): Date? = try {

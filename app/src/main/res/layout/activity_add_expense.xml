@@ -76,16 +76,13 @@
                 android:orientation="vertical"
                 android:padding="20dp">
 
-                <EditText
+                <Spinner
                     android:id="@+id/categoryInput"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Category"
-                    android:backgroundTint="@color/sky_primary"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_secondary"
                     android:padding="12dp"
-                    android:layout_marginBottom="12dp" />
+                    android:layout_marginBottom="12dp"
+                    android:backgroundTint="@color/sky_primary" />
 
                 <EditText
                     android:id="@+id/descriptionInput"
@@ -115,6 +112,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="Date  e.g. 30/04/2026"
+                    android:focusable="false"
+                    android:clickable="true"
                     android:backgroundTint="@color/sky_primary"
                     android:textColor="@color/text_primary"
                     android:textColorHint="@color/text_secondary"
@@ -126,6 +125,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="Start Time  e.g. 08:00"
+                    android:focusable="false"
+                    android:clickable="true"
                     android:backgroundTint="@color/sky_primary"
                     android:textColor="@color/text_primary"
                     android:textColorHint="@color/text_secondary"
@@ -137,6 +138,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="End Time  e.g. 09:00"
+                    android:focusable="false"
+                    android:clickable="true"
                     android:backgroundTint="@color/sky_primary"
                     android:textColor="@color/text_primary"
                     android:textColorHint="@color/text_secondary"

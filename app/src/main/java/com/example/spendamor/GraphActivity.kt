@@ -1,5 +1,6 @@
 package com.example.spendamor
 
+import android.app.DatePickerDialog
 import android.os.Bundle
 import android.util.Log
 import android.widget.Button
@@ -63,6 +64,9 @@ class GraphActivity : AppCompatActivity() {
         tvCategoryCount = findViewById(R.id.tvCategoryCount)
         tvBudgetStatus  = findViewById(R.id.tvBudgetStatus)
         tvPeriodLabel   = findViewById(R.id.tvPeriodLabel)
+
+        startDateInput.setOnClickListener { showDatePicker(startDateInput) }
+        endDateInput.setOnClickListener   { showDatePicker(endDateInput) }
 
         // Manual date range apply
         btnApply.setOnClickListener {
@@ -172,6 +176,13 @@ class GraphActivity : AppCompatActivity() {
     }
 
     // ── Date helpers ──────────────────────────────────────────────────────────
+
+    private fun showDatePicker(field: EditText) {
+        val cal = Calendar.getInstance()
+        DatePickerDialog(this, { _, year, month, day ->
+            field.setText("%02d/%02d/%04d".format(day, month + 1, year))
+        }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
+    }
 
     private fun parseDate(text: String): Date? = try {
         fmt.parse(text)

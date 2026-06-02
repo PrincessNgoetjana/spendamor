@@ -1,17 +1,22 @@
 package com.example.spendamor
 
 import android.app.Activity
+import android.app.DatePickerDialog
+import android.app.TimePickerDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
+import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
+import android.widget.Spinner
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
+import java.util.Calendar
 
 /**
  * Form for recording a new expense.
@@ -31,7 +36,7 @@ class AddExpenseActivity : AppCompatActivity() {
         private const val IMAGE_PICK_CODE = 1
     }
 
-    private lateinit var categoryInput: EditText
+    private lateinit var categorySpinner: Spinner
     private lateinit var descriptionInput: EditText
     private lateinit var amountInput: EditText
     private lateinit var dateInput: EditText
@@ -49,7 +54,7 @@ class AddExpenseActivity : AppCompatActivity() {
         setContentView(R.layout.activity_add_expense)
         Log.d(TAG, "onCreate")
 
-        categoryInput    = findViewById(R.id.categoryInput)
+        categorySpinner  = findViewById(R.id.categoryInput)
         descriptionInput = findViewById(R.id.descriptionInput)
         amountInput      = findViewById(R.id.amountInput)
         dateInput        = findViewById(R.id.dateInput)
@@ -59,6 +64,12 @@ class AddExpenseActivity : AppCompatActivity() {
         selectImageBtn   = findViewById(R.id.selectImageBtn)
         expenseImage     = findViewById(R.id.expenseImage)
 
+        loadCategories()
+
+        dateInput.setOnClickListener      { showDatePicker(dateInput) }
+        startTimeInput.setOnClickListener { showTimePicker(startTimeInput) }
+        endTimeInput.setOnClickListener   { showTimePicker(endTimeInput) }
+
         selectImageBtn.setOnClickListener {
             Log.d(TAG, "Opening image picker")
             val intent = Intent(Intent.ACTION_PICK).apply { type = "image/*" }
@@ -66,6 +77,32 @@ class AddExpenseActivity : AppCompatActivity() {
         }
 
         saveButton.setOnClickListener { saveExpense() }
+    }
+
+    private fun loadCategories() {
+        lifecycleScope.launch {
+            val fetched = FirestoreRepository.getAllCategories()
+            val items = mutableListOf("Select Category") + fetched
+            categorySpinner.adapter = ArrayAdapter(
+                this@AddExpenseActivity,
+                android.R.layout.simple_spinner_dropdown_item,
+                items
+            )
+        }
+    }
+
+    private fun showDatePicker(field: EditText) {
+        val cal = Calendar.getInstance()
+        DatePickerDialog(this, { _, year, month, day ->
+            field.setText("%02d/%02d/%04d".format(day, month + 1, year))
+        }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
+    }
+
+    private fun showTimePicker(field: EditText) {
+        val cal = Calendar.getInstance()
+        TimePickerDialog(this, { _, hour, minute ->
+            field.setText("%02d:%02d".format(hour, minute))
+        }, cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE), true).show()
     }
 
     /** Receives the result from the system image picker. */
@@ -86,7 +123,7 @@ class AddExpenseActivity : AppCompatActivity() {
      * duplicate submissions.
      */
     private fun saveExpense() {
-        val category    = categoryInput.text.toString().trim()
+        val category    = categorySpinner.selectedItem?.toString() ?: ""
         val description = descriptionInput.text.toString().trim()
         val amountText  = amountInput.text.toString().trim()
         val date        = dateInput.text.toString().trim()
@@ -94,7 +131,8 @@ class AddExpenseActivity : AppCompatActivity() {
         val endTime     = endTimeInput.text.toString().trim()
 
         // All fields are required — the UI enforces this before touching the network.
-        if (category.isEmpty() || description.isEmpty() || amountText.isEmpty() ||
+        if (category == "Select Category" || category.isEmpty() ||
+            description.isEmpty() || amountText.isEmpty() ||
             date.isEmpty() || startTime.isEmpty() || endTime.isEmpty()) {
             Log.w(TAG, "Save attempted with blank fields")
             Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show()
